@@ -1,0 +1,31 @@
+// Sample configuration. Copy this file to `config.js` and set your values.
+
+module.exports = {
+  // Your Gr4vy instance ID.
+  id: "example",
+
+  // "sandbox" or "production".
+  server: "sandbox",
+
+  // Your merchant account ID.
+  merchantAccountId: "default",
+
+  // Optional: the ID of the connection to send Paze transactions to. Without
+  // it, your Flow rules pick the connection. It must accept network tokens.
+  paymentServiceId: undefined,
+
+  // Transaction amount in the smallest currency unit (5021 = $50.21).
+  amount: 5021,
+
+  // ISO 4217 currency code. Paze transactions settle in US dollars.
+  currency: "USD",
+
+  // A domain registered on your Paze connection, used to fetch its profile.
+  merchantDomainName: "www.example.com",
+
+  // The four-digit merchant category code (MCC) on your Paze connection.
+  merchantCategoryCode: "5999",
+
+  // Where this app runs. The mobile flow asks Paze to return the buyer here.
+  appUrl: "http://localhost:4000",
+};

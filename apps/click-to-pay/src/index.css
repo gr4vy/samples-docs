@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+@import '@gr4vy/poutine-tokens/css/theme.css';
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes loaderBounce {
+  0% {
+    transform: translateY(0px);
+    animation-timing-function: ease-in;
+  }
+  20% {
+    transform: translateY(-8px);
+    animation-timing-function: ease-out;
+  }
+  40% {
+    transform: translateY(0px);
+    animation-timing-function: ease;
+  }
+  50% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@layer base {
+  :root {
+    @apply antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply text-black;
+  }
+
+  h2 {
+    @apply text-lg font-bold;
+  }
+
+  h3 {
+    @apply text-base font-bold;
+  }
+
+  h4 {
+    @apply text-sm font-bold;
+  }
+
+  h5 {
+    @apply text-xs font-bold;
+  }
+}
+
+.secure-fields__input {
+  display: inline-block;
+  border: 1px solid;
+  width: 100%;
+  height: 42px;
+}
+
+.secure-fields__input[data-secure-fields-invalid] {
+  border-color: #eb4c4b;
+}

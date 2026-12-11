@@ -8,6 +8,10 @@ export default async function handler(req, res) {
 
   try {
     const { completeResponse, checkoutResponse } = req.body || {};
+    if (typeof completeResponse !== "string" || typeof checkoutResponse !== "string") {
+      res.status(400).json({ error: "completeResponse and checkoutResponse are required" });
+      return;
+    }
     const transaction = await gr4vy.transactions.create({
       amount: config.amount,
       currency: config.currency,

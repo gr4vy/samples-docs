@@ -1,5 +1,7 @@
 import { gr4vy, config } from "../../../lib/gr4vy";
 
+const ALLOWED_INTENTS = ["REVIEW_AND_PAY", "EXPRESS_CHECKOUT"];
+
 export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.status(405).json({ error: "method not allowed" });
@@ -12,6 +14,10 @@ export default async function handler(req, res) {
       res
         .status(400)
         .json({ error: "code, accessToken, and sessionId are required" });
+      return;
+    }
+    if (!ALLOWED_INTENTS.includes(intent)) {
+      res.status(400).json({ error: `intent must be one of ${ALLOWED_INTENTS.join(", ")}` });
       return;
     }
 

@@ -1,5 +1,5 @@
 import Head from "next/head";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const loadScript = (url) =>
   new Promise((resolve, reject) => {
@@ -38,8 +38,13 @@ const startTrustly = async () => {
 
 const Home = () => {
   const [status, setStatus] = useState(null);
+  // React runs effects twice in development (Strict Mode): start only once,
+  // or the page creates two transactions.
+  const started = useRef(false);
 
   useEffect(() => {
+    if (started.current) return;
+    started.current = true;
     const transactionId = new URLSearchParams(window.location.search).get("transaction_id");
     const run = transactionId
       ? call(`/api/transactions/${encodeURIComponent(transactionId)}`).then((tx) =>

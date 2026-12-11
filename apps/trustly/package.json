@@ -9,9 +9,9 @@
     "directory": "apps/trustly"
   },
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev -H localhost",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -H localhost",
     "check": "bash scripts/check.sh"
   },
   "dependencies": {

@@ -33,6 +33,7 @@ const api = async (id, privateKey, method, path, body, merchantAccountId) => {
   if (!res.ok && !(method === "DELETE" && res.status === 404)) {
     throw new Error(`${method} ${path}: ${res.status} ${await res.text()}`);
   }
+  return method === "GET" ? res.json() : undefined;
 };
 
 export const createMerchant = async (id, privateKey) => {
@@ -55,7 +56,9 @@ export const createMerchant = async (id, privateKey) => {
       merchantAccountId,
     );
   } catch (err) {
-    await deleteMerchant(id, privateKey, merchantAccountId).catch(() => {});
+    await deleteMerchant(id, privateKey, merchantAccountId).catch((cleanup) => {
+      err.message += `; and could not delete merchant account ${merchantAccountId}: ${cleanup.message}`;
+    });
     throw err;
   }
   return merchantAccountId;
@@ -63,3 +66,14 @@ export const createMerchant = async (id, privateKey) => {
 
 export const deleteMerchant = (id, privateKey, merchantAccountId) =>
   api(id, privateKey, "DELETE", `/merchant-accounts/${merchantAccountId}`);
+
+// Deletes the merchant accounts that earlier runs left behind, for example when
+// CI cancelled a job. Accounts younger than two hours may belong to a run in
+// progress, so they stay.
+export const sweepMerchants = async (id, privateKey) => {
+  const cutoff = Date.now() - 2 * 60 * 60 * 1000;
+  const { items } = await api(id, privateKey, "GET", "/merchant-accounts?search=samples-&limit=100");
+  const stale = items.filter((m) => m.id.startsWith("samples-") && Date.parse(m.created_at) < cutoff);
+  for (const m of stale) await deleteMerchant(id, privateKey, m.id);
+  return stale.length;
+};

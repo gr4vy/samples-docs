@@ -23,7 +23,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { createMerchant, deleteMerchant } from "./merchant.mjs";
+import { createMerchant, deleteMerchant, sweepMerchants } from "./merchant.mjs";
 
 const ROOT = path.join(import.meta.dirname, "..");
 
@@ -116,8 +116,21 @@ const show = (res) => `${res.stdout}${res.stderr}`.trim();
 const fill = (text, vars) => text.replace(/\{(\w+)\}/g, (_, name) => vars[name]);
 
 const ownMerchant = !process.env.GR4VY_MERCHANT_ACCOUNT_ID;
+if (ownMerchant) {
+  const swept = await sweepMerchants(id, key);
+  if (swept) console.log(`Deleted ${swept} merchant account(s) left by earlier runs.`);
+}
 const merchantAccountId = process.env.GR4VY_MERCHANT_ACCOUNT_ID || (await createMerchant(id, key));
-if (ownMerchant) console.log(`Merchant account ${merchantAccountId}, with a Card Simulator connection, for this run.`);
+if (ownMerchant) {
+  console.log(`Merchant account ${merchantAccountId}, with a Card Simulator connection, for this run.`);
+  // A cancelled CI job gets SIGINT, then SIGTERM: delete the account first.
+  for (const signal of ["SIGINT", "SIGTERM"]) {
+    process.once(signal, async () => {
+      await deleteMerchant(id, key, merchantAccountId).catch(() => {});
+      process.exit(130);
+    });
+  }
+}
 const prepare = (source) =>
   source.replace(/(["'])example\1/g, `$1${id}$1`).replace(/(["'])default\1/g, `$1${merchantAccountId}$1`);
 

@@ -53,6 +53,8 @@ export interface CheckoutProviderProps extends PropsWithChildren {
   type: CheckoutType
 }
 
+const SUCCEEDED = ['authorization_succeeded', 'capture_succeeded']
+
 export const CheckoutProvider = ({ children, type }: CheckoutProviderProps) => {
   const navigate = useNavigate()
   const [method, setMethod] = useState<CheckoutMethod | undefined>()
@@ -66,10 +68,22 @@ export const CheckoutProvider = ({ children, type }: CheckoutProviderProps) => {
 
   const transactionCallback = (transaction: Transaction | TransactionError) => {
     setCanSubmit?.(false)
-    if ('id' in transaction) {
+    if ('id' in transaction && SUCCEEDED.includes(transaction.status)) {
       navigate({
         to: '/success',
         state: { user, type, transaction },
+      })
+    } else if ('id' in transaction) {
+      // Declined, or not finished: show the status, not "thank you".
+      navigate({
+        to: '/failure',
+        state: {
+          type,
+          transaction: {
+            status: transaction.status,
+            message: `Transaction ${transaction.id}`,
+          },
+        },
       })
     } else {
       navigate({ to: '/failure', state: { type, transaction } })

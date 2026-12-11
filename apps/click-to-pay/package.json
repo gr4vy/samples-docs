@@ -21,6 +21,7 @@
   "dependencies": {
     "@gr4vy/poutine-react": "3.0.2--canary.526.4535b2b.0",
     "@gr4vy/poutine-tokens": "^0.26.0",
+    "@gr4vy/sdk": "^2.4.61",
     "@gr4vy/secure-fields-react": "^2.16.2",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-router": "^1.171.0",
@@ -30,7 +31,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
-    "@gr4vy/sdk": "^2.4.61",
     "@tanstack/router-plugin": "^1.170.1",
     "@types/node": "^24.12.2",
     "@types/react": "^19.2.14",

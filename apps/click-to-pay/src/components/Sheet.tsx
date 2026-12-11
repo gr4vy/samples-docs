@@ -57,6 +57,8 @@ export const Sheet = ({
     <dialog ref={ref} className={dialogClass}>
       <div className={contentClass} onAnimationEnd={handleAnimationEnd}>
         <button
+          type="button"
+          aria-label="Close sheet"
           onClick={handleClose}
           className="absolute top-4 right-4 w-7 cursor-pointer"
         >

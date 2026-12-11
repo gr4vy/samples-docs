@@ -18,10 +18,16 @@ const PaymentMethod = ({
 }: PaymentMethodProps) => {
   return (
     <li
-      className={`cursor-pointer rounded-sm border-[1px] border-gray-40 px-3.5 py-3 ${active === id ? 'border-gray-90' : ''}`}
-      onClick={() => onClick(id, name)}
+      className={`rounded-sm border-[1px] border-gray-40 px-3.5 py-3 ${active === id ? 'border-gray-90' : ''}`}
     >
-      <strong>{name}</strong>
+      <button
+        type="button"
+        aria-pressed={active === id}
+        className="w-full cursor-pointer text-left font-bold"
+        onClick={() => onClick(id, name)}
+      >
+        {name}
+      </button>
       {active === id && <Box>{children}</Box>}
     </li>
   )

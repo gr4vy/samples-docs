@@ -1,4 +1,5 @@
 import { Box, Flex, Text } from '@gr4vy/poutine-react'
+import { ORDER, formatPrice } from '@/order'
 import { Accordion } from './Accordion'
 
 export const OrderSummary = () => {
@@ -12,8 +13,8 @@ export const OrderSummary = () => {
           borderRadius="rounded"
         />
         <Box flexGrow={1}>
-          <Text>Nintendo Wii (x1)</Text>
-          <Text as="strong">$329.99</Text>
+          <Text>{ORDER.item} (x1)</Text>
+          <Text as="strong">{formatPrice(ORDER)}</Text>
         </Box>
       </Flex>
     </Accordion>

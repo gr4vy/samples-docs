@@ -23,7 +23,10 @@ const post = (url: string, body: Record<string, unknown> = {}) =>
 
 export const createCheckoutSession = async () => {
   const response = await post('/api/checkout-sessions')
-  if (!response.ok) return null
+  if (!response.ok) {
+    const { message } = (await response.json()) as TransactionError
+    throw new Error(message ?? `Checkout session: ${response.status}`)
+  }
   return response.json() as Promise<CheckoutSession>
 }
 

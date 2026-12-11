@@ -33,6 +33,8 @@ export const Dialog = ({
     >
       <div className="relative h-full overflow-y-auto bg-white p-4">
         <button
+          type="button"
+          aria-label="Close dialog"
           onClick={handleClose}
           className="absolute top-4 right-4 w-7 cursor-pointer"
         >

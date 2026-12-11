@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import { Gr4vy, withToken } from '@gr4vy/sdk'
+import { ORDER } from '../src/order'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Connect, Plugin } from 'vite'
 
@@ -12,10 +13,6 @@ export interface ServerEnv {
   VITE_GR4VY_ENVIRONMENT?: string
   GR4VY_MERCHANT_ACCOUNT_ID?: string
 }
-
-// The price is set here, not by the browser.
-const AMOUNT = 1299
-const CURRENCY = 'USD'
 
 let client: Gr4vy | undefined
 
@@ -74,8 +71,9 @@ const routes =
           })
         }
         const transaction = await gr4vy(env).transactions.create({
-          amount: AMOUNT,
-          currency: CURRENCY,
+          // The price is set here, not by the browser.
+          amount: ORDER.amount,
+          currency: ORDER.currency,
           paymentMethod: { method: 'checkout-session', id: sessionId },
         })
         return send(res, 200, {

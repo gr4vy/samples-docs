@@ -79,13 +79,13 @@ app.get("/paypal-session", async (_req, res) => {
 // id and a short-lived sessionToken the browser uses to fetch the
 // per-transaction session (orderId + default_completion_url) directly from
 // the Gr4vy API.
+// The price is set here, not by the browser, so a buyer can't change it. The
+// browser only says which intent it loaded the PayPal SDK with.
+const ITEM = { amount: 1299, currency: "USD", country: "US" };
+
 app.post("/transactions", async (req, res) => {
-  const {
-    amount = 1299,
-    currency = "USD",
-    country = "US",
-    intent = "capture",
-  } = req.body ?? {};
+  const { amount, currency, country } = ITEM;
+  const intent = req.body?.intent === "authorize" ? "authorize" : "capture";
   try {
     const tx = await gr4vy.transactions.create({
       amount,
@@ -125,7 +125,8 @@ app.get("/transactions/:id", async (req, res) => {
   }
 });
 
-app.listen(cfg.port, () => {
+// Bound to localhost: these routes use your private key and check no caller.
+app.listen(cfg.port, "localhost", () => {
   console.log(`Sample listening on http://localhost:${cfg.port}`);
   console.log(`Using Gr4vy API at ${apiUrl} (merchant=${cfg.merchantAccountId})`);
 });

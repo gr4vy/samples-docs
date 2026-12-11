@@ -35,9 +35,14 @@ export default function Home({ server, amount, currency, merchantCategoryCode })
         await loadScript(PAZE_SCRIPT[server] || PAZE_SCRIPT.sandbox);
         const paze = window.DIGITAL_WALLET_SDK;
         await paze.initialize({ client: session });
-        setStatus(JSON.stringify(session));
+        setStatus("Ready");
         const button = document.getElementById("paze-button");
+        // One checkout at a time, and none after a transaction is created.
+        let locked = false;
         button.addEventListener("click", async () => {
+          if (locked) return;
+          locked = true;
+          let submitted = false;
           try {
             setStatus("Running Paze checkout…");
             const { checkoutResponse, result } = await paze.checkout({
@@ -76,6 +81,7 @@ export default function Home({ server, amount, currency, merchantCategoryCode })
               return;
             }
             setStatus("Creating Gr4vy transaction…");
+            submitted = true;
             const txnRes = await fetch("/api/transaction", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
@@ -92,6 +98,9 @@ export default function Home({ server, amount, currency, merchantCategoryCode })
           } catch (e) {
             console.error(e);
             setStatus(`Checkout error: ${e.message}`);
+          } finally {
+            // After a transaction request, reload the page to pay again.
+            if (!submitted) locked = false;
           }
         });
       } catch (e) {

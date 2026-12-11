@@ -37,11 +37,42 @@ jobs:
           GR4VY_PRIVATE_KEY: ${{ secrets.GR4VY_PRIVATE_KEY }}
         run: node scripts/run.mjs --lang ${{ matrix.lang }}
 
+  list-apps:
+    name: List apps
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.list.outputs.apps }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - id: list
+        run: echo "apps=$(ls -d apps/*/scripts/check.sh | cut -d/ -f2 | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+
+  apps:
+    name: App (${{ matrix.app }})
+    needs: [list-apps]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        app: ${{ fromJSON(needs.list-apps.outputs.apps) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Check
+        run: sh apps/${{ matrix.app }}/scripts/check.sh
+
   ci-complete:
     name: ci-complete
     if: always()
-    needs: [samples]
+    needs: [samples, apps]
     runs-on: ubuntu-latest
     steps:
-      - name: Every SDK passed
-        run: test "${{ needs.samples.result }}" = "success"
+      - name: Every SDK and app passed
+        run: test "${{ needs.samples.result }}" = "success" && test "${{ needs.apps.result }}" = "success"

@@ -35,6 +35,7 @@ A Next.js sample that opens Trustly's bank widget on your own page, through a Gr
 | `server` | `sandbox` or `production`. |
 | `merchantAccountId` | Your merchant account ID, `default` if you have one. |
 | `amount`, `country`, `currency` | The transaction to create, in the smallest currency unit: `1299` is $12.99. |
+| `redirectUrl` | Where Gr4vy sends the buyer after Trustly: this page, `http://localhost:3000/` by default. |
 
 Both files are gitignored.
 
@@ -46,7 +47,7 @@ npm run dev
 
 Open <http://localhost:3000>. The page creates a transaction and opens the Trustly widget. In the Trustly sandbox, choose the Demo Bank, sign in with any username and password, and select the first account.
 
-To test on HTTPS, expose the server with a tool such as [ngrok](https://ngrok.com): `ngrok http 3000`. The redirect URL follows the host the page was opened on.
+To test on HTTPS, expose the server with a tool such as [ngrok](https://ngrok.com): `ngrok http 3000`, and set `redirectUrl` to the HTTPS address it gives you.
 
 ## Commands
 

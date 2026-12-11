@@ -4,5 +4,6 @@
   "merchantAccountId": "default",
   "amount": 1299,
   "country": "US",
-  "currency": "USD"
+  "currency": "USD",
+  "redirectUrl": "http://localhost:3000/"
 }

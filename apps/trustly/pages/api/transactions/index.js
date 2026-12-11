@@ -5,8 +5,7 @@ import { apiUrl, config, gr4vy } from "@/lib/gr4vy";
 // exchanges for Trustly's establish data directly with the Gr4vy API.
 export default async function handler(request, response) {
   if (request.method !== "POST") return response.status(405).end();
-  const { amount, country, currency } = config;
-  const proto = request.headers["x-forwarded-proto"] ?? "http";
+  const { amount, country, currency, redirectUrl } = config;
   try {
     const transaction = await gr4vy.transactions.create({
       amount,
@@ -19,7 +18,7 @@ export default async function handler(request, response) {
         country,
         currency,
         // Gr4vy sends the buyer back here with ?transaction_id=... appended.
-        redirectUrl: `${proto}://${request.headers.host}/`,
+        redirectUrl,
       },
     });
     response.status(200).json({ id: transaction.id, sessionToken: transaction.sessionToken, apiUrl });

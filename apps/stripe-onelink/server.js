@@ -65,13 +65,13 @@ app.get("/config", (_req, res) => {
 // Create a Stripe Onelink transaction in direct/web integration mode. Returns
 // the transaction id and the session_token the browser needs to fetch the
 // Stripe session data (publishableKey, clientSecret, ...).
+// The price is set here, not by the browser, so a buyer can't change it. The
+// browser only sends an optional email address.
+const ITEM = { amount: 1299, currency: "USD", country: "US" };
+
 app.post("/transactions", async (req, res) => {
-  const {
-    amount = 1299,
-    currency = "USD",
-    country = "US",
-    email,
-  } = req.body ?? {};
+  const { amount, currency, country } = ITEM;
+  const email = typeof req.body?.email === "string" ? req.body.email : undefined;
   try {
     const tx = await gr4vy.transactions.create({
       amount,

@@ -97,11 +97,7 @@
           set("Creating Onelink session...");
           // A transaction is created here so Stripe has a PaymentIntent
           // (clientSecret) to bind the Payment Element to.
-          const { transactionId, sessionData } = await createOnelinkTransaction({
-            amount: 1299,
-            currency: "USD",
-            country: "US",
-          });
+          const { transactionId, sessionData } = await createOnelinkTransaction();
 
           ({ stripe, elements } = await initStripeElements(sessionData));
 

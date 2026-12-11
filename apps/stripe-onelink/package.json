@@ -1,0 +1,23 @@
+{
+  "name": "stripe-onelink",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gr4vy/samples-docs.git",
+    "directory": "apps/stripe-onelink"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check": "bash scripts/check.sh"
+  },
+  "dependencies": {
+    "@gr4vy/sdk": "^2.4.61",
+    "express": "^4.22.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

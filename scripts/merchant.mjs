@@ -55,13 +55,11 @@ export const createMerchant = async (id, privateKey) => {
       merchantAccountId,
     );
   } catch (err) {
-    await deleteMerchant(id, privateKey, merchantAccountId);
+    await deleteMerchant(id, privateKey, merchantAccountId).catch(() => {});
     throw err;
   }
   return merchantAccountId;
 };
 
 export const deleteMerchant = (id, privateKey, merchantAccountId) =>
-  api(id, privateKey, "DELETE", `/merchant-accounts/${merchantAccountId}`).catch((err) =>
-    console.error(`Could not delete merchant account ${merchantAccountId}: ${err.message}`),
-  );
+  api(id, privateKey, "DELETE", `/merchant-accounts/${merchantAccountId}`);

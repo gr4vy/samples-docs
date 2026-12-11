@@ -171,10 +171,17 @@ for (const lang of langs) {
   }
 }
 
-if (ownMerchant) await deleteMerchant(id, key, merchantAccountId);
+if (ownMerchant) {
+  try {
+    await deleteMerchant(id, key, merchantAccountId);
+  } catch (err) {
+    failed++;
+    console.error(`✗ Could not delete merchant account ${merchantAccountId}: ${err.message}`);
+  }
+}
 
 if (failed) {
-  console.error(`${failed} of ${langs.length} SDK(s) failed.`);
+  console.error(`${failed} failure(s).`);
   process.exit(1);
 }
 console.log(`All samples passed in ${langs.length} SDK(s).`);

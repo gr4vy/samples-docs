@@ -35,13 +35,17 @@ export const User = () => {
           <>Logged-in {user.email || user.mobileNumber}</>
         ) : (
           <>
+            <label htmlFor="user-email">Email address</label>
             <Input
+              id="user-email"
               placeholder="Email address"
               name="email"
               value={email}
               onChange={(value) => setEmail(String(value))}
             />
+            <label htmlFor="user-mobile-number">Mobile number</label>
             <Input
+              id="user-mobile-number"
               placeholder="Mobile number"
               name="mobileNumber"
               value={mobileNumber}

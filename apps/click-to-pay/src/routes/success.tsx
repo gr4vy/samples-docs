@@ -47,15 +47,20 @@ function RouteComponent() {
   const { user, type, transaction } = useRouterState({
     select: (s) => s.location.state,
   })
+  // Opened directly, the page has no transaction.
+  const orderId =
+    transaction && 'id' in transaction ? transaction.id : undefined
 
   return (
     <Stack padding={24} gap={24}>
       <TopBar title="Checkout" hasBackButton={false} />
       <Stack textAlign="center" gap={8}>
         <Text as="h2">Thank you for your order!</Text>
-        <Text>
-          <strong>Order number:</strong> {(transaction as Transaction).id}
-        </Text>
+        {orderId && (
+          <Text>
+            <strong>Order number:</strong> {orderId}
+          </Text>
+        )}
       </Stack>
       <Stack borderWidth="md" borderColor="gray30" gap={12} padding={12}>
         <Box>

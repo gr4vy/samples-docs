@@ -9,6 +9,7 @@ Code samples for the [Gr4vy docs](https://docs.gr4vy.com).
 
 | Folder | What it shows | Docs |
 | --- | --- | --- |
+| [`apps/paypal`](apps/paypal) | The PayPal button renders on page load, and the transaction is created only when the buyer clicks | [PayPal](https://docs.gr4vy.com/connections/payments/paypal-paypal) |
 | [`apps/stripe-billing`](apps/stripe-billing) | Stripe Billing runs subscriptions while Gr4vy stores the cards and makes every charge and refund | [Connect Stripe Billing](https://docs.gr4vy.com/guides/features/recurring-payments/stripe-billing) |
 
 Each app has a `scripts/check.sh` that CI runs on every pull request and each night.

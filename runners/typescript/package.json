@@ -1,12 +1,12 @@
 {
-  "name": "docs-samples-typescript",
+  "name": "samples-docs-typescript",
   "private": true,
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@gr4vy/sdk": "2.4.61"
+    "@gr4vy/sdk": "latest"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

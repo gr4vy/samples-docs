@@ -1,19 +1,24 @@
-# Gr4vy docs samples
+# Gr4vy docs samples (samples-docs)
 
-The server code samples of the [Gr4vy docs](https://docs.gr4vy.com), in all six server SDKs: C#, Go, Java, PHP, Python and TypeScript. CI runs every sample against a sandbox instance each day, on each pull request and on each new SDK release, so the code on the docs pages runs.
+Code samples for the [Gr4vy docs](https://docs.gr4vy.com).
+
+- `guides/` holds the server samples of the build guides, in all six server SDKs: C#, Go, Java, PHP, Python and TypeScript. CI runs every sample against a sandbox instance each night and on each pull request, with the latest release of each SDK, so the code on the docs pages runs.
+- `apps/` holds standalone sample apps. Each folder has its own README and runs on its own.
 
 ## Layout
 
 ```text
-embed/                       one folder for each guide
-  scenario.json              the steps that CI runs, in order, and what each must print
-  create-token/              one folder for each step of the guide
-    sample.cs  sample.go  sample.java  sample.php  sample.py  sample.ts
-  get-transaction/
-    ...
-runners/<sdk>/               the SDK version and project files that each sample runs with
-scripts/run.mjs              runs the scenarios
+guides/
+  embed/                     one folder for each guide
+    scenario.json            the steps that CI runs, in order, and what each must print
+    create-token/            one folder for each step of the guide
+      sample.cs  sample.go  sample.java  sample.php  sample.py  sample.ts
+    get-transaction/
+runners/<sdk>/               the project files that each guide sample runs with
+apps/<name>/                 a standalone sample app
+scripts/run.mjs              runs the guide scenarios
 scripts/pay-with-embed.mjs   pays with a test card, as Embed does in the browser
+scripts/merchant.mjs         creates and deletes the merchant account for a run
 ```
 
 Each sample is a complete program. When a page shows only part of it, `docs:start` and `docs:end` comments mark the lines to show. A sample can have more than one such region; the page joins them with a blank line.
@@ -29,20 +34,26 @@ node scripts/run.mjs                          # every guide in every SDK
 node scripts/run.mjs --lang go --guide embed  # one SDK and one guide
 ```
 
-The samples use `example` as the instance ID, as the docs do. The runner replaces it with `GR4VY_ID`, and writes the key to `private_key.pem` in the runner folder for the length of the run. The samples use the `default` merchant account.
+Each run installs the latest release of each SDK and prints its version. The samples use `example` as the instance ID and the `default` merchant account, as the docs do. The runner replaces the ID with `GR4VY_ID`, and writes the key to `private_key.pem` in the runner folder for the length of the run.
+
+Each run also creates a merchant account named `samples-<random>` with a Card Simulator connection, uses it in place of `default`, and deletes it at the end. To use a merchant account of your own that has a card connection, set `GR4VY_MERCHANT_ACCOUNT_ID`.
 
 ## Add a sample
 
 1. Add a folder for the step, with one file for each SDK.
 2. Add the step to the guide's `scenario.json`, with a `match` pattern that proves it worked. `capture` keeps the match for a later step's `args`.
 3. Run it in every SDK.
-4. In the docs repository, add a `samples:start <guide>/<step>` marker to the page and run `node .github/sync-samples.mjs --from ../docs-samples`.
+4. In the docs repository, add a `samples:start <guide>/<step>` marker to the page and run `node .github/sync-samples.mjs --from ../samples-docs`.
 
 ## How the docs use this repository
 
-`gr4vy-docs-mintlify` pins a commit of this repository in `.github/docs-samples.json`. Its `.github/sync-samples.mjs` script copies each sample into its page, and its CI checks that the pages match the pinned commit. Change a sample here first, then update the pin and the pages there.
+`gr4vy-docs-mintlify` pins a commit of this repository in `.github/samples-docs.json`. Its `.github/sync-samples.mjs` script copies each sample into its page, and its CI checks that the pages match the pinned commit. Change a sample here first, then update the pin and the pages there.
+
+## Dependencies
+
+Samples aren't kept evergreen, and no bot updates them. The guide runners always use the latest SDK release, because the docs tell readers to use it. Each app pins its versions in its own lockfile; update them by hand when you change the app.
 
 ## CI configuration
 
-- Variable `GR4VY_ID`: the sandbox instance.
-- Secret `GR4VY_PRIVATE_KEY`: the private key of an API key pair on that instance, used only by this CI. Add it to the Dependabot secrets too, so that SDK update pull requests can run.
+- Variable `GR4VY_ID`: the sandbox instance, `e2e`, which the SDK end-to-end tests also use.
+- Secret `GR4VY_PRIVATE_KEY`: the private key of an API key pair on that instance that can create and delete merchant accounts.

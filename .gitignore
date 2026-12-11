@@ -12,3 +12,7 @@ runners/*/obj/
 runners/*/classpath.txt
 runners/*/vendor/
 runners/*/node_modules/
+runners/go/go.mod
+runners/go/go.sum
+runners/php/composer.lock
+runners/typescript/package-lock.json

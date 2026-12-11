@@ -12,6 +12,7 @@ Code samples for the [Gr4vy docs](https://docs.gr4vy.com).
 | [`apps/paypal`](apps/paypal) | The PayPal button renders on page load, and the transaction is created only when the buyer clicks | [PayPal](https://docs.gr4vy.com/connections/payments/paypal-paypal) |
 | [`apps/stripe-onelink`](apps/stripe-onelink) | Stripe's Payment Element or the Link button on your own page, through a Stripe Onelink connection | [Stripe Onelink](https://docs.gr4vy.com/connections/payments/stripe-onelink) |
 | [`apps/stripe-billing`](apps/stripe-billing) | Stripe Billing runs subscriptions while Gr4vy stores the cards and makes every charge and refund | [Connect Stripe Billing](https://docs.gr4vy.com/guides/features/recurring-payments/stripe-billing) |
+| [`apps/trustly`](apps/trustly) | Trustly's bank widget on your own page, through a Trustly (United States) connection | [Trustly (United States)](https://docs.gr4vy.com/connections/payments/trustly-trustly) |
 
 Each app has a `scripts/check.sh` that CI runs on every pull request and each night.
 

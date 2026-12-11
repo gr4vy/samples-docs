@@ -1,0 +1,8 @@
+{
+  "id": "example",
+  "server": "sandbox",
+  "merchantAccountId": "default",
+  "amount": 1299,
+  "country": "US",
+  "currency": "USD"
+}

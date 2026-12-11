@@ -1,0 +1,10 @@
+{
+  "id": "example",
+  "server": "sandbox",
+  "merchantAccountId": "default",
+  "domain": "www.example.com",
+  "appUrl": "https://www.example.com",
+  "amount": 1299,
+  "currency": "USD",
+  "country": "US"
+}

@@ -10,6 +10,7 @@ Code samples for the [Gr4vy docs](https://docs.gr4vy.com).
 | Folder | What it shows | Docs |
 | --- | --- | --- |
 | [`apps/click-to-pay`](apps/click-to-pay) | Click to Pay with Secure Fields, in three layouts, with a small server | [Click to Pay](https://docs.gr4vy.com/guides/features/click-to-pay/overview) |
+| [`apps/google-pay`](apps/google-pay) | Google Pay on the web without Embed, with 3-D Secure | [Google Pay](https://docs.gr4vy.com/guides/features/google-pay/web-without-sdk) |
 | [`apps/paypal`](apps/paypal) | The PayPal button renders on page load, and the transaction is created only when the buyer clicks | [PayPal](https://docs.gr4vy.com/connections/payments/paypal-paypal) |
 | [`apps/paze`](apps/paze) | Paze on the web and in a simulated mobile flow, through a Paze connection | [Paze](https://docs.gr4vy.com/guides/features/paze/overview) |
 | [`apps/plaid`](apps/plaid) | A bank payment through Plaid Link, with a bank processor connection | [Plaid](https://docs.gr4vy.com/connections/payments/plaid-bank-integration) |

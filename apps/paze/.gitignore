@@ -36,3 +36,6 @@ config.js
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# written by next build
+AGENTS.md

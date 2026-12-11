@@ -10,6 +10,7 @@ Code samples for the [Gr4vy docs](https://docs.gr4vy.com).
 | Folder | What it shows | Docs |
 | --- | --- | --- |
 | [`apps/paze`](apps/paze) | Paze on the web and in a simulated mobile flow, through a Paze connection | [Paze](https://docs.gr4vy.com/guides/features/paze/overview) |
+| [`apps/plaid`](apps/plaid) | A bank payment through Plaid Link, with a bank processor connection | [Plaid](https://docs.gr4vy.com/connections/payments/plaid-bank-integration) |
 | [`apps/paypal`](apps/paypal) | The PayPal button renders on page load, and the transaction is created only when the buyer clicks | [PayPal](https://docs.gr4vy.com/connections/payments/paypal-paypal) |
 | [`apps/stripe-onelink`](apps/stripe-onelink) | Stripe's Payment Element or the Link button on your own page, through a Stripe Onelink connection | [Stripe Onelink](https://docs.gr4vy.com/connections/payments/stripe-onelink) |
 | [`apps/stripe-billing`](apps/stripe-billing) | Stripe Billing runs subscriptions while Gr4vy stores the cards and makes every charge and refund | [Connect Stripe Billing](https://docs.gr4vy.com/guides/features/recurring-payments/stripe-billing) |

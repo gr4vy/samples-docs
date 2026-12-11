@@ -31,3 +31,6 @@ config.json
 
 # vercel
 .vercel
+
+# written by next build
+AGENTS.md

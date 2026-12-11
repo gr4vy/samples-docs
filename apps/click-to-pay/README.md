@@ -9,7 +9,7 @@ A React sample of Click to Pay with Gr4vy's Secure Fields, in three layouts. It 
 The flow:
 
 1. The app's server creates a checkout session (`server/api.ts`).
-2. The page loads Secure Fields and Click to Pay with the session ID. The buyer picks a Click to Pay card or enters a card.
+2. The page loads Secure Fields and Click to Pay with the session ID. The buyer picks a Click to Pay card, or enters a card in the same form. The other payment methods on the page are placeholders.
 3. The app's server creates a transaction with the checkout session, and the page shows the result.
 
 Only the server holds your private key. The browser gets the session ID and the transaction result.

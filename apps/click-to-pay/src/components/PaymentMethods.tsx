@@ -4,6 +4,7 @@ import { useCheckout } from './Checkout'
 
 export interface PaymentMethodProps extends PropsWithChildren {
   active?: string
+  disabled?: boolean
   id: string
   name: string
   onClick: (id: string, name: string) => void
@@ -12,6 +13,7 @@ export interface PaymentMethodProps extends PropsWithChildren {
 const PaymentMethod = ({
   active,
   children,
+  disabled,
   id,
   name,
   onClick,
@@ -23,10 +25,12 @@ const PaymentMethod = ({
       <button
         type="button"
         aria-pressed={active === id}
-        className="w-full cursor-pointer text-left font-bold"
+        disabled={disabled}
+        className="w-full cursor-pointer text-left font-bold disabled:cursor-not-allowed disabled:opacity-50"
         onClick={() => onClick(id, name)}
       >
         {name}
+        {disabled && ' (not in this sample)'}
       </button>
       {active === id && <Box>{children}</Box>}
     </li>
@@ -52,15 +56,19 @@ export const PaymentMethods = ({ children }: PropsWithChildren) => {
         >
           {children}
         </PaymentMethod>
+        {/* Other methods, to show Click to Pay among them. The card form is
+            part of the Click to Pay method. */}
         <PaymentMethod
           id="card"
           name="Card"
+          disabled
           active={method?.id}
           onClick={handleOnClick}
         />
         <PaymentMethod
           id="paypal"
           name="PayPal"
+          disabled
           active={method?.id}
           onClick={handleOnClick}
         />

@@ -10,7 +10,7 @@ export default async function handler(req, res) {
 
   try {
     const { code, accessToken, sessionId, intent } = req.body || {};
-    if (!code || !accessToken || !sessionId) {
+    if (![code, accessToken, sessionId].every((v) => typeof v === "string" && v)) {
       res
         .status(400)
         .json({ error: "code, accessToken, and sessionId are required" });

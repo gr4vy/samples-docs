@@ -4,7 +4,9 @@ A Next.js sample of a bank payment through Plaid Link and Gr4vy. It is the sampl
 
 1. The server creates a Plaid Link token through Gr4vy (`pages/api/session.js`).
 2. The page opens Plaid Link, and the buyer connects a bank account (`pages/index.js`).
-3. The server creates a transaction with the public token from Plaid Link (`pages/api/transaction.js`), and the page shows its status.
+3. The server creates a transaction with the public token and the account the buyer picked (`pages/api/transaction.js`), and the page shows its status.
+
+If the Plaid identity product is off, the transaction also needs the buyer's name: set `buyer` in `pages/api/transaction.js`.
 
 > [!IMPORTANT]
 > This is sample code, not a production service: its routes check no caller. Use it to learn the flow and to test against a sandbox.

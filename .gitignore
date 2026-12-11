@@ -1,0 +1,14 @@
+private_key.pem
+*.pem
+.env
+runners/*/sample.*
+runners/*/.home/
+runners/*/.cache/
+runners/*/.nuget/
+runners/*/.m2/
+runners/*/.deps/
+runners/*/bin/
+runners/*/obj/
+runners/*/classpath.txt
+runners/*/vendor/
+runners/*/node_modules/

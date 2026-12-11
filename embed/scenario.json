@@ -1,0 +1,5 @@
+[
+  { "sample": "create-token", "match": "eyJ[\\w-]+\\.[\\w-]+\\.[\\w-]+", "capture": "token" },
+  { "script": "pay-with-embed", "args": ["{token}"], "match": "[0-9a-f-]{36}", "capture": "transactionId" },
+  { "sample": "get-transaction", "args": ["{transactionId}"], "match": "authorization_succeeded" }
+]

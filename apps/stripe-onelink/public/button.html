@@ -77,11 +77,7 @@
 
         try {
           set("Creating Onelink session...");
-          const { transactionId, sessionData } = await createOnelinkTransaction({
-            amount: 1299,
-            currency: "USD",
-            country: "US",
-          });
+          const { transactionId, sessionData } = await createOnelinkTransaction();
 
           rememberTransaction(transactionId);
           const { stripe, elements } = await initStripeElements(sessionData);

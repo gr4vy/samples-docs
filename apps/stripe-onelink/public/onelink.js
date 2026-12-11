@@ -14,16 +14,13 @@
 
 // Add ?email=you@example.com to a page's URL to pre-fill Stripe Link with it.
 export async function createOnelinkTransaction({
-  amount = 1299,
-  currency = "USD",
-  country = "US",
   email = new URLSearchParams(location.search).get("email") ?? undefined,
 } = {}) {
   // Step 1 — server creates the transaction with integration_client=web.
   const txRes = await fetch("/transactions", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ amount, currency, country, email }),
+    body: JSON.stringify({ email }),
   });
   if (!txRes.ok) throw new Error(`POST /transactions ${txRes.status}`);
   const { transactionId, sessionToken } = await txRes.json();

@@ -116,8 +116,8 @@ set `appUrl` to that address, and add it to `allowedDevOrigins` in
 
 ## Troubleshooting
 
-- **`session 500` in browser console**: check `private_key.pem` exists at repo
-  root and is the right key for the Gr4vy ID in `config.js`. Check the dev
+- **`session 500` in browser console**: check `private_key.pem` exists in this
+  folder and is the right key for the Gr4vy ID in `config.js`. Check the dev
   server log for the underlying error.
 - **Paze SDK rejects domain**: the current host isn't one of your Paze
   connection's domains. Add it on the connection's **Domains** tab.

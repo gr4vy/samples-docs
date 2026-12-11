@@ -126,7 +126,7 @@ You get back just the two ids:
 Inject the PayPal JS SDK using the `clientId` from the session, then render the
 Smart Button. **No transaction exists yet.** You choose the `currency` and
 `intent` yourself — they are not part of the session. The `intent` must match
-your PayPal connection's configured intent (see "Things worth knowing").
+the transaction's `intent` (see "Things worth knowing").
 `merchant-id` is only needed for multi-party / marketplace setups; omit it when
 the session returns `merchantId` as `null`.
 

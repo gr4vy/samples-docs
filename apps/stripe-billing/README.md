@@ -103,6 +103,7 @@ Put the `whsec_...` secret it prints in `STRIPE_WEBHOOK_SECRET`. Or run `npm run
 A production service adds these:
 
 - Authentication on its API routes, and a check that the subscription belongs to the caller.
+- A lookup for an existing transaction before each charge. The idempotency key stops a duplicate charge for 24 hours only, and Stripe can resend an event after that.
 - A durable queue for Stripe events. The sample responds to Stripe and then charges in memory, so a crash in between loses the charge.
 - A handler for Gr4vy transaction webhooks, to report a payment that is still processing after the sample stops waiting, such as one in `capture_pending`.
 - The return from a 3-D Secure or other approval redirect at sign-up.

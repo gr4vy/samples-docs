@@ -5,7 +5,7 @@ export const env = {
   'production'
     ? 'production'
     : 'sandbox') as 'sandbox' | 'production',
-  VITE_GR4VY_ID: import.meta.env.VITE_GR4VY_ID as string | undefined,
+  VITE_GR4VY_ID: import.meta.env.VITE_GR4VY_ID as string,
   VITE_SRC_DPA_ID: import.meta.env.VITE_SRC_DPA_ID as string | undefined,
   VITE_DPA_NAME: import.meta.env.VITE_DPA_NAME as string | undefined,
 }

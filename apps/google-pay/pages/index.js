@@ -14,6 +14,8 @@ const call = async (url, method = "GET", body) => {
   return data;
 };
 
+const RETRY = ["authorization_declined", "authorization_failed"];
+
 const Home = () => {
   const [session, setSession] = useState(null);
   const [googleReady, setGoogleReady] = useState(false);
@@ -63,8 +65,11 @@ const Home = () => {
         return;
       }
       setStatus(`Transaction ${tx.id}: ${tx.status}`);
+      // A declined or failed payment charged nothing: let the buyer try again.
+      if (RETRY.includes(tx.status)) setPaid(false);
     } catch (err) {
       setStatus(`Error: ${err.message}`);
+      setPaid(false);
     }
   };
 

@@ -13,6 +13,14 @@ const baseCardPaymentMethod = {
   },
 };
 
+// Google wants the price in major units: 1299 USD cents is "12.99", 1299 JPY is
+// "1299". The currency's own number of decimals says which.
+const formatPrice = (amount, currency) => {
+  const digits = new Intl.NumberFormat("en", { style: "currency", currency })
+    .resolvedOptions().maximumFractionDigits;
+  return (amount / 10 ** digits).toFixed(digits);
+};
+
 const GooglePayButton = ({ session, onPaymentData }) => {
   const ref = useRef(null);
   const callback = useRef(onPaymentData);
@@ -42,8 +50,7 @@ const GooglePayButton = ({ session, onPaymentData }) => {
           allowedPaymentMethods: [cardPaymentMethod],
           transactionInfo: {
             totalPriceStatus: "FINAL",
-            // The amount is in the smallest currency unit: 1299 is 12.99.
-            totalPrice: (session.amount / 100).toFixed(2),
+            totalPrice: formatPrice(session.amount, session.currency),
             currencyCode: session.currency,
             countryCode: session.country,
           },

@@ -9,17 +9,21 @@
  *   GR4VY_ID                 sandbox instance ID; replaces the "example" placeholder in each sample
  *   GR4VY_PRIVATE_KEY        PEM private key of an API key pair on that instance, or
  *   GR4VY_PRIVATE_KEY_PATH   path to that key
+ *   GR4VY_MERCHANT_ACCOUNT_ID  optional: a merchant account with a card connection. Without it,
+ *                            the run creates one with a Card Simulator connection and deletes it at
+ *                            the end. It replaces the "default" merchant account in each sample.
  *
  * Usage:
  *   node scripts/run.mjs                          # every guide, every SDK
  *   node scripts/run.mjs --lang go --guide embed  # one SDK, one guide
  */
 
-import { execFileSync, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
+import { createMerchant, deleteMerchant } from "./merchant.mjs";
 
 const ROOT = path.join(import.meta.dirname, "..");
 
@@ -111,6 +115,12 @@ const docker = (lang, command, args = []) => {
 const show = (res) => `${res.stdout}${res.stderr}`.trim();
 const fill = (text, vars) => text.replace(/\{(\w+)\}/g, (_, name) => vars[name]);
 
+const ownMerchant = !process.env.GR4VY_MERCHANT_ACCOUNT_ID;
+const merchantAccountId = process.env.GR4VY_MERCHANT_ACCOUNT_ID || (await createMerchant(id, key));
+if (ownMerchant) console.log(`Merchant account ${merchantAccountId}, with a Card Simulator connection, for this run.`);
+const prepare = (source) =>
+  source.replace(/(["'])example\1/g, `$1${id}$1`).replace(/(["'])default\1/g, `$1${merchantAccountId}$1`);
+
 let failed = 0;
 for (const lang of langs) {
   const cfg = LANGS[lang];
@@ -133,14 +143,17 @@ for (const lang of langs) {
         let res;
         if (step.sample) {
           const source = fs.readFileSync(path.join(ROOT, "guides", guide, step.sample, `sample.${cfg.ext}`), "utf8");
-          fs.writeFileSync(sample, source.replace(/(["'])example\1/g, `$1${id}$1`));
+          fs.writeFileSync(sample, prepare(source));
           if (cfg.check) {
             const check = docker(lang, cfg.check);
             if (check.status !== 0) throw new Error(`${label}: type check failed\n${show(check)}`);
           }
           res = docker(lang, cfg.run, args);
         } else {
-          res = spawnSync("node", [path.join(ROOT, "scripts", `${step.script}.mjs`), ...args], { encoding: "utf8" });
+          res = spawnSync("node", [path.join(ROOT, "scripts", `${step.script}.mjs`), ...args], {
+            encoding: "utf8",
+            env: { ...process.env, GR4VY_MERCHANT_ACCOUNT_ID: merchantAccountId },
+          });
         }
         const out = show(res);
         const match = out.match(new RegExp(step.match));
@@ -157,6 +170,8 @@ for (const lang of langs) {
     fs.rmSync(sample, { force: true });
   }
 }
+
+if (ownMerchant) await deleteMerchant(id, key, merchantAccountId);
 
 if (failed) {
   console.error(`${failed} of ${langs.length} SDK(s) failed.`);

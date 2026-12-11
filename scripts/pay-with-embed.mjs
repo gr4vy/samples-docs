@@ -5,7 +5,7 @@
  * transaction with the token. Prints the transaction ID.
  *
  * Usage: node scripts/pay-with-embed.mjs <embed-token>
- * Environment: GR4VY_ID (sandbox instance ID)
+ * Environment: GR4VY_ID (sandbox instance ID), GR4VY_MERCHANT_ACCOUNT_ID (default: default)
  */
 
 const [token] = process.argv.slice(2);
@@ -38,7 +38,7 @@ const transaction = await call(
     country: "AU",
     payment_method: { method: "checkout-session", id: session },
   },
-  { authorization: `Bearer ${token}`, "x-gr4vy-merchant-account-id": "default" },
+  { authorization: `Bearer ${token}`, "x-gr4vy-merchant-account-id": process.env.GR4VY_MERCHANT_ACCOUNT_ID || "default" },
 );
 
 console.log(transaction.id);

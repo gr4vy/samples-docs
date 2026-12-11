@@ -18,6 +18,7 @@ runners/<sdk>/               the project files that each guide sample runs with
 apps/<name>/                 a standalone sample app
 scripts/run.mjs              runs the guide scenarios
 scripts/pay-with-embed.mjs   pays with a test card, as Embed does in the browser
+scripts/merchant.mjs         creates and deletes the merchant account for a run
 ```
 
 Each sample is a complete program. When a page shows only part of it, `docs:start` and `docs:end` comments mark the lines to show. A sample can have more than one such region; the page joins them with a blank line.
@@ -33,7 +34,9 @@ node scripts/run.mjs                          # every guide in every SDK
 node scripts/run.mjs --lang go --guide embed  # one SDK and one guide
 ```
 
-Each run installs the latest release of each SDK and prints its version. The samples use `example` as the instance ID, as the docs do. The runner replaces it with `GR4VY_ID`, and writes the key to `private_key.pem` in the runner folder for the length of the run. The samples use the `default` merchant account.
+Each run installs the latest release of each SDK and prints its version. The samples use `example` as the instance ID and the `default` merchant account, as the docs do. The runner replaces the ID with `GR4VY_ID`, and writes the key to `private_key.pem` in the runner folder for the length of the run.
+
+Each run also creates a merchant account named `samples-<random>` with a Card Simulator connection, uses it in place of `default`, and deletes it at the end. To use a merchant account of your own that has a card connection, set `GR4VY_MERCHANT_ACCOUNT_ID`.
 
 ## Add a sample
 
@@ -52,5 +55,5 @@ Samples aren't kept evergreen, and no bot updates them. The guide runners always
 
 ## CI configuration
 
-- Variable `GR4VY_ID`: the sandbox instance.
-- Secret `GR4VY_PRIVATE_KEY`: the private key of an API key pair on that instance, used only by this CI.
+- Variable `GR4VY_ID`: the sandbox instance, `e2e`, which the SDK end-to-end tests also use.
+- Secret `GR4VY_PRIVATE_KEY`: the private key of an API key pair on that instance that can create and delete merchant accounts.

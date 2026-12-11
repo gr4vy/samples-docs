@@ -125,7 +125,8 @@ app.get("/transactions/:id", async (req, res) => {
   }
 });
 
-app.listen(cfg.port, () => {
+// Bound to localhost: these routes use your private key and check no caller.
+app.listen(cfg.port, "localhost", () => {
   console.log(`Sample listening on http://localhost:${cfg.port}`);
   console.log(`Using Gr4vy API at ${apiUrl} (merchant=${cfg.merchantAccountId})`);
 });

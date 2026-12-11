@@ -9,6 +9,6 @@
     <Compile Include="sample.cs" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Gr4vy" Version="3.0.4" />
+    <PackageReference Include="Gr4vy" Version="*" />
   </ItemGroup>
 </Project>

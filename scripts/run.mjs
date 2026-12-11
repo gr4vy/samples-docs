@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Runs each guide's scenario in each server SDK against a sandbox instance.
+ * Runs each guide's scenario in each server SDK against a sandbox instance,
+ * with the latest release of each SDK, as the docs tell readers to use.
  *
  * Every SDK runs in its official Docker image, so you need Docker and Node 24, not six toolchains.
  *
@@ -27,39 +28,45 @@ export const LANGS = {
     ext: "cs",
     image: "mcr.microsoft.com/dotnet/sdk:10.0",
     env: { DOTNET_CLI_HOME: "/w/.home", NUGET_PACKAGES: "/w/.nuget", DOTNET_CLI_TELEMETRY_OPTOUT: "1", DOTNET_NOLOGO: "1" },
-    install: "dotnet restore",
+    install: "dotnet restore --force-evaluate",
+    version: "dotnet list package | grep -o 'Gr4vy .*'",
     run: "dotnet run --no-restore --",
   },
   go: {
     ext: "go",
     image: "golang:1.26",
     env: { GOMODCACHE: "/w/.cache/mod", GOCACHE: "/w/.cache/build" },
-    install: "go mod download",
+    install: "test -f go.mod || go mod init github.com/gr4vy/samples-docs/runners/go; go get github.com/gr4vy/gr4vy-go@latest",
+    version: "go list -m github.com/gr4vy/gr4vy-go",
     run: "go run sample.go",
   },
   java: {
     ext: "java",
     image: "maven:3-eclipse-temurin-21",
-    install: "mvn -q -B -Dmaven.repo.local=.m2 dependency:build-classpath -Dmdep.outputFile=classpath.txt",
+    install: "mvn -q -B -U -Dmaven.repo.local=.m2 dependency:build-classpath -Dmdep.outputFile=classpath.txt",
+    version: "tr ':' '\\n' < classpath.txt | grep -o 'com/gr4vy/sdk/[^/]*'",
     run: 'java -cp "$(cat classpath.txt)" sample.java',
   },
   php: {
     ext: "php",
     image: "composer:2",
-    install: "composer install --no-interaction --no-progress --quiet",
+    install: "composer update --no-interaction --no-progress --quiet",
+    version: "composer show gr4vy/gr4vy-php 2>/dev/null | grep ^versions",
     run: "php sample.php",
   },
   python: {
     ext: "py",
     image: "python:3.13-slim",
     env: { PYTHONPATH: "/w/.deps" },
-    install: "pip install --quiet --disable-pip-version-check --target .deps -r requirements.txt",
+    install: "pip install --quiet --disable-pip-version-check --upgrade --target .deps -r requirements.txt",
+    version: "python -c \"import importlib.metadata as m; print('gr4vy', m.version('gr4vy'))\"",
     run: "python sample.py",
   },
   typescript: {
     ext: "ts",
     image: "node:24",
-    install: "npm install --no-audit --no-fund --silent",
+    install: "npm install --no-audit --no-fund --silent --no-package-lock",
+    version: "npm ls @gr4vy/sdk",
     check: "npx tsc --noEmit",
     run: "node sample.ts",
   },
@@ -81,7 +88,7 @@ if (!id || !key) {
 const langs = opts.lang ? [opts.lang] : Object.keys(LANGS);
 const guides = opts.guide
   ? [opts.guide]
-  : fs.readdirSync(ROOT).filter((d) => fs.existsSync(path.join(ROOT, d, "scenario.json")));
+  : fs.readdirSync(path.join(ROOT, "guides")).filter((d) => fs.existsSync(path.join(ROOT, "guides", d, "scenario.json")));
 for (const lang of langs) if (!LANGS[lang]) throw new Error(`Unknown language: ${lang}`);
 
 const uid = os.platform() === "linux" ? [`--user`, `${process.getuid()}:${process.getgid()}`] : [];
@@ -115,16 +122,17 @@ for (const lang of langs) {
   try {
     const install = docker(lang, cfg.install);
     if (install.status !== 0) throw new Error(`install failed\n${show(install)}`);
+    console.log(`  ${lang} SDK: ${show(docker(lang, cfg.version)).split("\n").pop()}`);
 
     for (const guide of guides) {
-      const steps = JSON.parse(fs.readFileSync(path.join(ROOT, guide, "scenario.json"), "utf8"));
+      const steps = JSON.parse(fs.readFileSync(path.join(ROOT, "guides", guide, "scenario.json"), "utf8"));
       const vars = {};
       for (const step of steps) {
         const label = `${lang} ${guide}/${step.sample || step.script}`;
         const args = (step.args || []).map((a) => fill(a, vars));
         let res;
         if (step.sample) {
-          const source = fs.readFileSync(path.join(ROOT, guide, step.sample, `sample.${cfg.ext}`), "utf8");
+          const source = fs.readFileSync(path.join(ROOT, "guides", guide, step.sample, `sample.${cfg.ext}`), "utf8");
           fs.writeFileSync(sample, source.replace(/(["'])example\1/g, `$1${id}$1`));
           if (cfg.check) {
             const check = docker(lang, cfg.check);

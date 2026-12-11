@@ -6,7 +6,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@gr4vy/sdk": "2.4.61"
+    "@gr4vy/sdk": "latest"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

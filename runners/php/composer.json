@@ -4,6 +4,6 @@
     "license": "MIT",
     "require": {
         "php": ">=8.2",
-        "gr4vy/gr4vy-php": "1.7.57"
+        "gr4vy/gr4vy-php": "*"
     }
 }

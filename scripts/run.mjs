@@ -23,7 +23,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { createMerchant, deleteMerchant } from "./merchant.mjs";
+import { createMerchant, deleteMerchant, sweepMerchants } from "./merchant.mjs";
 
 const ROOT = path.join(import.meta.dirname, "..");
 
@@ -116,8 +116,24 @@ const show = (res) => `${res.stdout}${res.stderr}`.trim();
 const fill = (text, vars) => text.replace(/\{(\w+)\}/g, (_, name) => vars[name]);
 
 const ownMerchant = !process.env.GR4VY_MERCHANT_ACCOUNT_ID;
+if (ownMerchant) {
+  const swept = await sweepMerchants(id, key);
+  if (swept) console.log(`Deleted ${swept} merchant account(s) left by earlier runs.`);
+}
 const merchantAccountId = process.env.GR4VY_MERCHANT_ACCOUNT_ID || (await createMerchant(id, key));
-if (ownMerchant) console.log(`Merchant account ${merchantAccountId}, with a Card Simulator connection, for this run.`);
+if (ownMerchant) {
+  console.log(`Merchant account ${merchantAccountId}, with a Card Simulator connection, for this run.`);
+}
+
+// A cancelled CI job gets SIGINT, then SIGTERM. Stop at the next step, so the
+// finally blocks remove the key files and the account is deleted below.
+let stopped = null;
+for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => (stopped = signal));
+const checkStopped = async () => {
+  await new Promise((resolve) => setImmediate(resolve));
+  if (stopped) throw new Error(`stopped by ${stopped}`);
+};
+
 const prepare = (source) =>
   source.replace(/(["'])example\1/g, `$1${id}$1`).replace(/(["'])default\1/g, `$1${merchantAccountId}$1`);
 
@@ -130,6 +146,7 @@ for (const lang of langs) {
   fs.mkdirSync(path.join(dir, ".home"), { recursive: true });
   fs.writeFileSync(keyFile, key, { mode: 0o600 });
   try {
+    await checkStopped();
     const install = docker(lang, cfg.install);
     if (install.status !== 0) throw new Error(`install failed\n${show(install)}`);
     console.log(`  ${lang} SDK: ${show(docker(lang, cfg.version)).split("\n").pop()}`);
@@ -138,6 +155,7 @@ for (const lang of langs) {
       const steps = JSON.parse(fs.readFileSync(path.join(ROOT, "guides", guide, "scenario.json"), "utf8"));
       const vars = {};
       for (const step of steps) {
+        await checkStopped();
         const label = `${lang} ${guide}/${step.sample || step.script}`;
         const args = (step.args || []).map((a) => fill(a, vars));
         let res;
@@ -171,10 +189,17 @@ for (const lang of langs) {
   }
 }
 
-if (ownMerchant) await deleteMerchant(id, key, merchantAccountId);
+if (ownMerchant) {
+  try {
+    await deleteMerchant(id, key, merchantAccountId);
+  } catch (err) {
+    failed++;
+    console.error(`✗ Could not delete merchant account ${merchantAccountId}: ${err.message}`);
+  }
+}
 
 if (failed) {
-  console.error(`${failed} of ${langs.length} SDK(s) failed.`);
+  console.error(`${failed} failure(s).`);
   process.exit(1);
 }
 console.log(`All samples passed in ${langs.length} SDK(s).`);

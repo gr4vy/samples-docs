@@ -1,0 +1,26 @@
+{
+  "name": "google-pay",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gr4vy/samples-docs.git",
+    "directory": "apps/google-pay"
+  },
+  "scripts": {
+    "dev": "next dev -H localhost",
+    "build": "next build",
+    "start": "next start -H localhost",
+    "check": "bash scripts/check.sh"
+  },
+  "dependencies": {
+    "@gr4vy/sdk": "^2.4.61",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

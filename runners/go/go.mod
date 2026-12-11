@@ -1,4 +1,4 @@
-module github.com/gr4vy/docs-samples/runners/go
+module github.com/gr4vy/samples-docs/runners/go
 
 go 1.26.10
 

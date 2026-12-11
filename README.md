@@ -1,4 +1,4 @@
-# Gr4vy docs samples
+# Gr4vy docs samples (samples-docs)
 
 The server code samples of the [Gr4vy docs](https://docs.gr4vy.com), in all six server SDKs: C#, Go, Java, PHP, Python and TypeScript. CI runs every sample against a sandbox instance each day, on each pull request and on each new SDK release, so the code on the docs pages runs.
 
@@ -36,11 +36,11 @@ The samples use `example` as the instance ID, as the docs do. The runner replace
 1. Add a folder for the step, with one file for each SDK.
 2. Add the step to the guide's `scenario.json`, with a `match` pattern that proves it worked. `capture` keeps the match for a later step's `args`.
 3. Run it in every SDK.
-4. In the docs repository, add a `samples:start <guide>/<step>` marker to the page and run `node .github/sync-samples.mjs --from ../docs-samples`.
+4. In the docs repository, add a `samples:start <guide>/<step>` marker to the page and run `node .github/sync-samples.mjs --from ../samples-docs`.
 
 ## How the docs use this repository
 
-`gr4vy-docs-mintlify` pins a commit of this repository in `.github/docs-samples.json`. Its `.github/sync-samples.mjs` script copies each sample into its page, and its CI checks that the pages match the pinned commit. Change a sample here first, then update the pin and the pages there.
+`gr4vy-docs-mintlify` pins a commit of this repository in `.github/samples-docs.json`. Its `.github/sync-samples.mjs` script copies each sample into its page, and its CI checks that the pages match the pinned commit. Change a sample here first, then update the pin and the pages there.
 
 ## CI configuration
 

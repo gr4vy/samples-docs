@@ -1,5 +1,5 @@
 {
-    "name": "gr4vy/docs-samples-php",
+    "name": "gr4vy/samples-docs-php",
     "description": "Runs the PHP docs samples.",
     "license": "MIT",
     "require": {

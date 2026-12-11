@@ -123,14 +123,17 @@ if (ownMerchant) {
 const merchantAccountId = process.env.GR4VY_MERCHANT_ACCOUNT_ID || (await createMerchant(id, key));
 if (ownMerchant) {
   console.log(`Merchant account ${merchantAccountId}, with a Card Simulator connection, for this run.`);
-  // A cancelled CI job gets SIGINT, then SIGTERM: delete the account first.
-  for (const signal of ["SIGINT", "SIGTERM"]) {
-    process.once(signal, async () => {
-      await deleteMerchant(id, key, merchantAccountId).catch(() => {});
-      process.exit(130);
-    });
-  }
 }
+
+// A cancelled CI job gets SIGINT, then SIGTERM. Stop at the next step, so the
+// finally blocks remove the key files and the account is deleted below.
+let stopped = null;
+for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => (stopped = signal));
+const checkStopped = async () => {
+  await new Promise((resolve) => setImmediate(resolve));
+  if (stopped) throw new Error(`stopped by ${stopped}`);
+};
+
 const prepare = (source) =>
   source.replace(/(["'])example\1/g, `$1${id}$1`).replace(/(["'])default\1/g, `$1${merchantAccountId}$1`);
 
@@ -143,6 +146,7 @@ for (const lang of langs) {
   fs.mkdirSync(path.join(dir, ".home"), { recursive: true });
   fs.writeFileSync(keyFile, key, { mode: 0o600 });
   try {
+    await checkStopped();
     const install = docker(lang, cfg.install);
     if (install.status !== 0) throw new Error(`install failed\n${show(install)}`);
     console.log(`  ${lang} SDK: ${show(docker(lang, cfg.version)).split("\n").pop()}`);
@@ -151,6 +155,7 @@ for (const lang of langs) {
       const steps = JSON.parse(fs.readFileSync(path.join(ROOT, "guides", guide, "scenario.json"), "utf8"));
       const vars = {};
       for (const step of steps) {
+        await checkStopped();
         const label = `${lang} ${guide}/${step.sample || step.script}`;
         const args = (step.args || []).map((a) => fill(a, vars));
         let res;

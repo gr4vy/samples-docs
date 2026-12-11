@@ -27,7 +27,6 @@ export default function PazeReturn() {
         : window.location.hash;
       const params = new URLSearchParams(hash);
       const response = params.get('response');
-      console.log('paze return response:', response);
 
       if (!response) {
         setMissing(
@@ -46,6 +45,10 @@ export default function PazeReturn() {
         return;
       }
       const { accessToken, sessionId, intent } = JSON.parse(raw);
+
+      // Use the callback once: a refresh or Back must not send it again.
+      sessionStorage.removeItem(STATE_KEY);
+      window.history.replaceState(null, '', window.location.pathname);
 
       let code;
       try {

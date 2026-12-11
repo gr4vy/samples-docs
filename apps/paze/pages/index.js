@@ -49,7 +49,6 @@ export default function Home({ server, amount, currency, merchantCategoryCode })
               transactionValue,
               shippingPreference: "ALL",
             });
-            console.log("checkoutResult:", checkoutResponse);
             if (result !== "COMPLETE") {
               setStatus(
                 `Checkout did not complete (${checkoutResponse?.actionCode ?? "unknown"})`,
@@ -70,7 +69,6 @@ export default function Home({ server, amount, currency, merchantCategoryCode })
               transactionType: "PURCHASE",
               transactionValue,
             });
-            console.log("completeResponse:", completeResponse);
             if (!completeResponse) {
               setStatus(
                 "Paze complete() returned no token; not creating transaction",

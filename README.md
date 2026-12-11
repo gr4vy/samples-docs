@@ -5,6 +5,14 @@ Code samples for the [Gr4vy docs](https://docs.gr4vy.com).
 - `guides/` holds the server samples of the build guides, in all six server SDKs: C#, Go, Java, PHP, Python and TypeScript. CI runs every sample against a sandbox instance each night and on each pull request, with the latest release of each SDK, so the code on the docs pages runs.
 - `apps/` holds standalone sample apps. Each folder has its own README and runs on its own.
 
+## Apps
+
+| Folder | What it shows | Docs |
+| --- | --- | --- |
+| [`apps/stripe-billing`](apps/stripe-billing) | Stripe Billing runs subscriptions while Gr4vy stores the cards and makes every charge and refund | [Connect Stripe Billing](https://docs.gr4vy.com/guides/features/recurring-payments/stripe-billing) |
+
+Each app has a `scripts/check.sh` that CI runs on every pull request and each night.
+
 ## Layout
 
 ```text

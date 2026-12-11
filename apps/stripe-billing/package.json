@@ -1,0 +1,31 @@
+{
+  "name": "stripe-billing",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Stripe Billing subscriptions with Gr4vy charging, storing and refunding the cards",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gr4vy/samples-docs.git",
+    "directory": "apps/stripe-billing"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/server.ts",
+    "poll": "node --env-file=.env scripts/poll-events.ts",
+    "e2e": "node --env-file=.env scripts/e2e.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "sh scripts/check.sh"
+  },
+  "dependencies": {
+    "@gr4vy/sdk": "^2.4.60",
+    "stripe": "^23.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^7.0.2"
+  }
+}
